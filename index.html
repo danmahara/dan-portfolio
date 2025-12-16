@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dan Mahara - Spring Boot, Laravel, and Android Developer in Nepal. Expert in Java backend, REST APIs, and modern web & mobile apps.">
+
+    <meta name="keywords"
+        content="Dan Mahara, Spring Boot Developer, Laravel Developer, Java Backend Developer, Full Stack Developer Nepal, Android Developer Java Kotlin, REST API Developer, Software Engineer Nepal">
+    <meta name="author" content="Dan Mahara">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Dan Mahara | Spring Boot & Laravel Full-Stack Developer">
+    <meta property="og:description"
+        content="Enterprise-ready backend systems and modern web & mobile applications. Based in Kathmandu, Nepal.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.danmahara.com.np">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.danmahara.com.np">
+
+    <title>Dan Mahara - Spring Boot & Laravel Developer | Nepal</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0ea5e9">
+
+    <!-- iOS support -->
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Outfit', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e',
+                        },
+                        accent: { DEFAULT: '#10b981', light: '#34d399', dark: '#059669' },
+                        dark: { 900: '#0a0f1a', 800: '#111827', 700: '#1f2937', 600: '#374151' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dan Mahara",
+        "jobTitle": "Spring Boot & Laravel Full-Stack Developer",
+        "url": "https://www.danmahara.com.np",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "Nepal" },
+        "knowsAbout": ["Spring Boot", "Laravel", "Java", "REST API", "Android Development", "Kotlin","PHP"]
+    }
+    </script>
+
+    <style>
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+
+        /* Three.js Canvas */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #10b981 50%, #8b5cf6 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradient-shift {
+
+            0%,
+            100% {
+                background-position: 0% center;
+            }
+
+            50% {
+                background-position: 100% center;
+            }
+        }
+
+        /* Scroll animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scroll-animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .scroll-animate-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Delays */
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-400 {
+            transition-delay: 0.4s;
+        }
+
+        .delay-500 {
+            transition-delay: 0.5s;
+        }
+
+        /* Floating */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-delay-1 {
+            animation-delay: -1.5s;
+        }
+
+        .floating-delay-2 {
+            animation-delay: -3s;
+        }
+
+        .floating-delay-3 {
+            animation-delay: -4.5s;
+        }
+
+        /* Pulse glow */
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(14, 165, 233, 0.8), 0 0 60px rgba(16, 185, 129, 0.4);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        /* Glass morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark .glass {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Card 3D */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+        }
+
+        /* Shine effect */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.15) 50%, transparent 60%);
+            transform: translateX(-100%) rotate(45deg);
+            transition: transform 0.6s ease;
+        }
+
+        .shine-effect:hover::before {
+            transform: translateX(100%) rotate(45deg);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+
+        /* Scroll progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0ea5e9, #10b981, #8b5cf6);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+
+        /* Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.5) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation: orbFloat1 25s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.5) 0%, transparent 70%);
+            top: 40%;
+            right: -10%;
+            animation: orbFloat2 30s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+            bottom: -10%;
+            left: 30%;
+            animation: orbFloat3 28s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(80px, 50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-50px, 80px) scale(0.9);
+            }
+        }
+
+        @keyframes orbFloat2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(-60px, -50px) scale(1.15);
+            }
+
+            66% {
+                transform: translate(50px, -80px) scale(0.95);
+            }
+        }
+
+        @keyframes orbFloat3 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(100px, -30px) scale(0.9);
+            }
+
+            66% {
+                transform: translate(-60px, 60px) scale(1.1);
+            }
+        }
+
+        /* Section divider */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.4), rgba(16, 185, 129, 0.4), transparent);
+        }
+
+        /* Noise */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.015;
+            z-index: 9998;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-gray-100 font-sans antialiased overflow-x-hidden">
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Noise overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Glowing Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Content -->
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 glass">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div
+                            class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center pulse-glow">
+                            <span class="text-white font-bold text-lg">D</span>
+                        </div>
+                        <span class="font-semibold text-lg hidden sm:block">Dan Mahara</span>
+                    </a>
+
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="index.html" class="text-primary-600 dark:text-primary-400 font-medium">Home</a>
+                        <a href="about.html"
+                            class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+                        <a href="skills.html"
+                            class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
+                        <a href="projects.html"
+                            class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                        <a href="contact.html"
+                            class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <button id="theme-toggle"
+                            class="p-2 rounded-lg bg-white/20 dark:bg-dark-700/50 hover:bg-white/30 dark:hover:bg-dark-600/50 transition-colors"
+                            aria-label="Toggle theme">
+                            <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                            <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                        </button>
+                        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-white/20 dark:bg-dark-700/50"
+                            aria-label="Menu">
+                            <i data-lucide="menu" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="mobile-menu" class="mobile-menu md:hidden">
+                    <div class="py-4 space-y-3">
+                        <a href="index.html"
+                            class="block px-4 py-2 rounded-lg bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 font-medium">Home</a>
+                        <a href="about.html"
+                            class="block px-4 py-2 rounded-lg hover:bg-white/20 text-gray-600 dark:text-gray-300">About</a>
+                        <a href="skills.html"
+                            class="block px-4 py-2 rounded-lg hover:bg-white/20 text-gray-600 dark:text-gray-300">Skills</a>
+                        <a href="projects.html"
+                            class="block px-4 py-2 rounded-lg hover:bg-white/20 text-gray-600 dark:text-gray-300">Projects</a>
+                        <a href="contact.html"
+                            class="block px-4 py-2 rounded-lg hover:bg-white/20 text-gray-600 dark:text-gray-300">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center pt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="scroll-animate delay-100">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 text-sm font-medium text-primary-600 dark:text-primary-400 glass rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                        Available for Projects
+                    </span>
+                </div>
+
+                <h1
+                    class="scroll-animate delay-200 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-tight mb-6">
+                    <span class="gradient-text">Spring Boot</span>
+                    <span class="text-gray-900 dark:text-white"> & </span>
+                    <span class="gradient-text">Laravel</span>
+                    <br>
+                    <span class="text-gray-900 dark:text-white">Full-Stack Developer</span>
+                </h1>
+
+                <p
+                    class="scroll-animate delay-300 text-xl sm:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-12">
+                    Building <span class="text-gray-900 dark:text-white font-semibold">enterprise-ready backend
+                        systems</span> and
+                    <span class="text-gray-900 dark:text-white font-semibold">modern web & mobile applications</span>
+                </p>
+
+                <div class="scroll-animate delay-400 flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="projects.html"
+                        class="group w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary-600 to-accent hover:from-primary-500 hover:to-accent-light text-white font-semibold rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/50 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                        <span>View Projects</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="contact.html"
+                        class="w-full sm:w-auto px-8 py-4 glass text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-white/30 dark:hover:bg-dark-700/50 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+
+                <div class="scroll-animate delay-500 flex items-center justify-center text-gray-500 dark:text-gray-400">
+                    <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                    <span>Kathmandu, Nepal</span>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <!-- <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                <div class="flex flex-col items-center gap-2 text-gray-400">
+                    <span class="text-xs uppercase tracking-widest">Scroll</span>
+                    <div
+                        class="w-6 h-10 border-2 border-gray-400 dark:border-gray-600 rounded-full flex justify-center">
+                        <div class="w-1.5 h-3 bg-gray-400 dark:bg-gray-600 rounded-full mt-2 animate-bounce"></div>
+                    </div>
+                </div>
+            </div> -->
+        </section>
+
+        <!-- Stats Section -->
+        <!-- <section class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="scroll-animate text-center">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">
+                            <span class="counter" data-target="5">0</span>+
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">Years Experience</p>
+                    </div>
+                    <div class="scroll-animate delay-100 text-center">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">
+                            <span class="counter" data-target="50">0</span>+
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">Projects Completed</p>
+                    </div>
+                    <div class="scroll-animate delay-200 text-center">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">
+                            <span class="counter" data-target="30">0</span>+
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">Happy Clients</p>
+                    </div>
+                    <div class="scroll-animate delay-300 text-center">
+                        <div class="text-4xl sm:text-5xl font-bold gradient-text mb-2">
+                            <span class="counter" data-target="10">0</span>+
+                        </div>
+                        <p class="text-gray-600 dark:text-gray-400">Technologies</p>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- <div class="section-divider"></div> -->
+
+        <!-- Expertise Section -->
+        <section class="py-24 lg:py-32 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span
+                        class="scroll-animate inline-block px-4 py-1.5 mb-6 text-sm font-medium text-primary-600 dark:text-primary-400 glass rounded-full">
+                        What I Do
+                    </span>
+                    <h2
+                        class="scroll-animate delay-100 text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                        Core <span class="gradient-text">Expertise</span>
+                    </h2>
+                    <p class="scroll-animate delay-200 text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                        Delivering robust, scalable solutions with modern technologies
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Spring Boot -->
+                    <article
+                        class="scroll-animate-scale card-3d shine-effect group p-8 glass rounded-2xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all">
+                        <div
+                            class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shadow-lg shadow-green-500/30 group-hover:scale-110 transition-transform floating">
+                            <i data-lucide="server" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Spring Boot Backend</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Enterprise-grade Java applications with
+                            Spring Boot, Hibernate JPA, and microservices.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-green-500/10 text-green-600 dark:text-green-400">Java</span>
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-green-500/10 text-green-600 dark:text-green-400">Spring</span>
+                        </div>
+                    </article>
+
+                    <!-- Laravel -->
+                    <article
+                        class="scroll-animate-scale delay-100 card-3d shine-effect group p-8 glass rounded-2xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all">
+                        <div
+                            class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center shadow-lg shadow-red-500/30 group-hover:scale-110 transition-transform floating floating-delay-1">
+                            <i data-lucide="code-2" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Laravel REST APIs</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Scalable PHP applications with Laravel,
+                            elegant APIs, and clean architecture.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-red-500/10 text-red-600 dark:text-red-400">PHP</span>
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-red-500/10 text-red-600 dark:text-red-400">Laravel</span>
+                        </div>
+                    </article>
+
+                    <!-- Android -->
+                    <article
+                        class="scroll-animate-scale delay-200 card-3d shine-effect group p-8 glass rounded-2xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all">
+                        <div
+                            class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-teal-500/30 group-hover:scale-110 transition-transform floating floating-delay-2">
+                            <i data-lucide="smartphone" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Android & Mobile</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Native Android apps with Java & Kotlin,
+                            Jetpack Compose, and cross-platform solutions.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400">Kotlin</span>
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400">Android</span>
+                        </div>
+                    </article>
+
+                    <!-- Security -->
+                    <article
+                        class="scroll-animate-scale delay-300 card-3d shine-effect group p-8 glass rounded-2xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all">
+                        <div
+                            class="w-16 h-16 mb-6 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-110 transition-transform floating floating-delay-3">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">Secure Applications</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Robust authentication, authorization, and
+                            data encryption for secure applications.</p>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400">OAuth</span>
+                            <span
+                                class="px-2 py-1 text-xs rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400">JWT</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- <div class="section-divider"></div> -->
+
+        <!-- Tech Stack -->
+        <section class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="scroll-animate text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                        Technologies I <span class="gradient-text">Work With</span>
+                    </h2>
+                </div>
+
+                <div class="scroll-animate delay-200 flex flex-wrap justify-center items-center gap-6 md:gap-10">
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-green-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="leaf" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">Spring</span>
+                    </div>
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-red-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="box" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">Laravel</span>
+                    </div>
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-blue-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="file-code" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">PHP</span>
+                    </div>
+
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-orange-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="coffee" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">Java</span>
+                    </div>
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-purple-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="hexagon" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">Kotlin</span>
+                    </div>
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-blue-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="container" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">Docker</span>
+                    </div>
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-cyan-500 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="atom" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">React</span>
+                    </div>
+
+                    <div
+                        class="group flex flex-col items-center p-4 glass rounded-xl hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all cursor-pointer">
+                        <div
+                            class="w-16 h-16 flex items-center justify-center text-gray-600 dark:text-gray-400 group-hover:text-blue-600 transition-colors group-hover:scale-110 transform">
+                            <i data-lucide="database" class="w-10 h-10"></i>
+                        </div>
+                        <span class="mt-2 text-sm font-medium">MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- <div class="section-divider"></div> -->
+
+        <!-- Projects Preview -->
+        <section class="py-24 lg:py-32 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center justify-between mb-16 gap-6">
+                    <div>
+                        <span
+                            class="scroll-animate inline-block px-4 py-1.5 mb-4 text-sm font-medium text-primary-600 dark:text-primary-400 glass rounded-full">
+                            Featured Work
+                        </span>
+                        <h2
+                            class="scroll-animate delay-100 text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">
+                            Recent <span class="gradient-text">Projects</span>
+                        </h2>
+                    </div>
+                    <a href="projects.html"
+                        class="scroll-animate delay-200 group flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold hover:gap-4 transition-all">
+                        View All Projects
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <article
+                        class="scroll-animate-left group glass rounded-2xl overflow-hidden hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
+                                    <i data-lucide="shopping-cart" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-medium text-green-600 dark:text-green-400">Spring
+                                        Boot</span>
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">E-Commerce System</h3>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6">
+                                Full-featured e-commerce platform with secure authentication, Hibernate JPA, and
+                                SEO-friendly server rendering.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs rounded-full glass">Spring Boot</span>
+                                <span class="px-3 py-1 text-xs rounded-full glass">Hibernate</span>
+                                <span class="px-3 py-1 text-xs rounded-full glass">Thymeleaf</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                        class="scroll-animate-right group glass rounded-2xl overflow-hidden hover:bg-white/20 dark:hover:bg-dark-700/30 transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center">
+                                    <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-medium text-teal-600 dark:text-teal-400">Android</span>
+                                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Secure File Sharing</h3>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 mb-6">
+                                Native Android app for peer-to-peer file sharing with WiFi Direct and AES encryption.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 text-xs rounded-full glass">Java</span>
+                                <span class="px-3 py-1 text-xs rounded-full glass">WiFi Direct</span>
+                                <span class="px-3 py-1 text-xs rounded-full glass">AES</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 lg:py-32 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary-600/20 via-accent/20 to-purple-600/20"></div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2
+                    class="scroll-animate text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                    Ready to Build<br>
+                    <span class="gradient-text">Something Great?</span>
+                </h2>
+                <p class="scroll-animate delay-100 text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto">
+                    Looking for a Java Backend Developer or Laravel Developer? Let's bring your ideas to life.
+                </p>
+                <a href="contact.html"
+                    class="scroll-animate delay-200 inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-primary-600 to-accent hover:from-primary-500 hover:to-accent-light text-white text-lg font-semibold rounded-2xl shadow-lg shadow-primary-500/30 hover:shadow-xl hover:shadow-primary-500/50 transform hover:-translate-y-1 transition-all">
+                    <span>Get In Touch</span>
+                    <i data-lucide="send" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 glass border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center space-x-2">
+                        <div
+                            class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">D</span>
+                        </div>
+                        <span class="font-medium">Dan Mahara</span>
+                    </div>
+
+                    <nav class="flex flex-wrap justify-center gap-6 text-sm">
+                        <a href="index.html"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                        <a href="about.html"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+                        <a href="skills.html"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
+                        <a href="projects.html"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                        <a href="contact.html"
+                            class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                    </nav>
+
+                    <div class="flex items-center gap-4">
+                        <a href="https://github.com/danmahara" target="_blank"
+                            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i data-lucide="github" class="w-5 h-5"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/dan-mahara-1a2846280/" target="_blank"
+                            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+
+                        <a href="https://wa.me/9779866520039" target="_blank"
+                            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-white/10 text-center">
+                    <p class="text-sm text-gray-500 dark:text-gray-400">
+                        &copy; <span id="year"></span> Dan Mahara. All rights reserved. Built with passion in Nepal.
+                    </p>
+
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // Initialize Lucide
+        lucide.createIcons();
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        function getTheme() {
+            return localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        }
+
+        function setTheme(theme) {
+            html.classList.toggle('dark', theme === 'dark');
+            localStorage.setItem('theme', theme);
+        }
+
+        function copyright() {
+            // Get the current year
+            const currentYear = new Date().getFullYear();
+            // Set the year inside the span
+            document.getElementById("year").textContent = currentYear;
+        }
+
+        copyright()
+
+        setTheme(getTheme());
+        themeToggle.addEventListener('click', () => setTheme(html.classList.contains('dark') ? 'light' : 'dark'));
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+        // Scroll Progress
+        const scrollProgress = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const percent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = percent + '%';
+        });
+
+        // Scroll Animations
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale').forEach(el => scrollObserver.observe(el));
+
+        // Counter Animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.dataset.target;
+                    let current = 0;
+                    const step = target / 100;
+                    const timer = setInterval(() => {
+                        current += step;
+                        counter.textContent = Math.floor(current);
+                        if (current >= target) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        }
+                    }, 20);
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+        // Three.js
+        const canvas = document.getElementById('three-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 50;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Particles
+        const particleCount = window.innerWidth < 768 ? 800 : 1500;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        const colorPrimary = new THREE.Color(0x0ea5e9);
+        const colorAccent = new THREE.Color(0x10b981);
+        const colorPurple = new THREE.Color(0x8b5cf6);
+
+        for (let i = 0; i < particleCount; i++) {
+            positions[i * 3] = (Math.random() - 0.5) * 200;
+            positions[i * 3 + 1] = (Math.random() - 0.5) * 200;
+            positions[i * 3 + 2] = (Math.random() - 0.5) * 200;
+
+            const color = [colorPrimary, colorAccent, colorPurple][Math.floor(Math.random() * 3)];
+            colors[i * 3] = color.r;
+            colors[i * 3 + 1] = color.g;
+            colors[i * 3 + 2] = color.b;
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 1.5,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.7,
+            blending: THREE.AdditiveBlending
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        // Geometric shapes
+        const shapes = [];
+        const shapeTypes = [
+            new THREE.TorusGeometry(5, 1.5, 16, 100),
+            new THREE.OctahedronGeometry(4),
+            new THREE.IcosahedronGeometry(4),
+            new THREE.TorusKnotGeometry(3, 1, 100, 16)
+        ];
+
+        for (let i = 0; i < 4; i++) {
+            const mesh = new THREE.Mesh(
+                shapeTypes[i],
+                new THREE.MeshBasicMaterial({ color: 0x0ea5e9, wireframe: true, transparent: true, opacity: 0.25 })
+            );
+            mesh.position.set((Math.random() - 0.5) * 100, (Math.random() - 0.5) * 100, (Math.random() - 0.5) * 50 - 20);
+            mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+            mesh.userData = {
+                rotSpeed: { x: (Math.random() - 0.5) * 0.01, y: (Math.random() - 0.5) * 0.01 },
+                floatSpeed: Math.random() * 0.5 + 0.2,
+                floatOffset: Math.random() * Math.PI * 2,
+                origY: mesh.position.y
+            };
+            shapes.push(mesh);
+            scene.add(mesh);
+        }
+
+        // Mouse & Scroll
+        let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
+        let scrollY = 0, targetScrollY = 0;
+
+        document.addEventListener('mousemove', e => {
+            targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        window.addEventListener('scroll', () => {
+            targetScrollY = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+        });
+
+        // Animation
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            mouseX += (targetMouseX - mouseX) * 0.05;
+            mouseY += (targetMouseY - mouseY) * 0.05;
+            scrollY += (targetScrollY - scrollY) * 0.1;
+
+            particles.rotation.x = mouseY * 0.3 + scrollY * Math.PI * 2;
+            particles.rotation.y = mouseX * 0.3 + t * 0.05;
+
+            camera.position.z = 50 - scrollY * 30;
+            camera.position.y = scrollY * 20;
+            camera.lookAt(0, scrollY * 10, 0);
+
+            shapes.forEach((s, i) => {
+                s.rotation.x += s.userData.rotSpeed.x;
+                s.rotation.y += s.userData.rotSpeed.y;
+                s.position.y = s.userData.origY + Math.sin(t * s.userData.floatSpeed + s.userData.floatOffset) * 5;
+                const scale = 1 + scrollY * 0.5;
+                s.scale.set(scale, scale, scale);
+                s.material.color.setHSL((scrollY + i * 0.25) % 1 * 0.3 + 0.5, 0.8, 0.5);
+            });
+
+            // Wave effect on particles
+            const pos = geometry.getAttribute('position');
+            for (let i = 0; i < particleCount; i++) {
+                pos.array[i * 3 + 1] += Math.sin(t * 0.5 + pos.array[i * 3] * 0.01) * 0.02;
+            }
+            pos.needsUpdate = true;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.log('Service Worker Registration Failed:', err));
+        }
+    </script>
+
+</body>
+
+</html>

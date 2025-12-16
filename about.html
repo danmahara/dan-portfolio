@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About Dan Mahara - Java Backend Developer and Software Engineer in Nepal. Expert in enterprise backend development, Clean Architecture, and API security.">
+    <meta name="keywords"
+        content="Java Backend Developer, Software Engineer Nepal, Spring Boot Developer, Laravel Developer, Clean Architecture, SOLID principles">
+    <meta name="author" content="Dan Mahara">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="About Dan Mahara | Java Backend Developer | Nepal">
+    <meta property="og:description"
+        content="Learn about Dan Mahara's expertise in enterprise backend development, Clean Architecture, and modern web applications.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://danmahara.com.np/about.html">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://danmahara.com/about">
+
+    <title>About | Dan Mahara - Java Backend Developer & Software Engineer Nepal</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0ea5e9">
+
+    <!-- iOS support -->
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Outfit', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            DEFAULT: '#10b981',
+                            light: '#34d399',
+                            dark: '#059669',
+                        },
+                        dark: {
+                            900: '#0a0f1a',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .fade-in-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight-box {
+            position: relative;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #0ea5e9, #10b981);
+            border-radius: 4px 0 0 4px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-gray-100 font-sans antialiased">
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">D</span>
+                    </div>
+                    <span class="font-semibold text-lg hidden sm:block">Dan Mahara</span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="about.html" class="text-primary-600 dark:text-primary-400 font-medium">About</a>
+                    <a href="skills.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
+                    <a href="projects.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="contact.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors"
+                        aria-label="Toggle theme">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <button id="mobile-menu-btn"
+                        class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors"
+                        aria-label="Toggle menu">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="py-4 space-y-3">
+                    <a href="index.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Home</a>
+                    <a href="about.html"
+                        class="block px-4 py-2 rounded-lg bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 font-medium">About</a>
+                    <a href="skills.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Skills</a>
+                    <a href="projects.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Projects</a>
+                    <a href="contact.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 lg:pt-40 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span
+                    class="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 rounded-full border border-primary-200 dark:border-primary-800">
+                    About Me
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                    Java Backend Developer &<br>
+                    <span class="text-primary-600 dark:text-primary-400">Software Engineer</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    Building robust, scalable enterprise solutions from Kathmandu, Nepal
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="pb-20 lg:pb-32">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Introduction -->
+            <div class="fade-in fade-in-delay-1 mb-16">
+                <div class="prose prose-lg dark:prose-invert max-w-none">
+                    <p class="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-8">
+                        I'm <strong class="text-gray-900 dark:text-white">Dan Mahara</strong>, a passionate
+                        <strong class="text-primary-600 dark:text-primary-400">Full Stack Developer</strong> based in
+                        <strong class="text-gray-900 dark:text-white">Kathmandu, Nepal</strong>. I specialize in
+                        building
+                        enterprise-grade backend systems using <strong
+                            class="text-primary-600 dark:text-primary-400">Spring Boot</strong>
+                        and <strong class="text-primary-600 dark:text-primary-400">Laravel</strong>, along with modern
+                        web and mobile applications.
+                    </p>
+
+                    <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
+                        With a strong foundation in Java Backend development and REST API architecture, I focus on
+                        creating clean, maintainable, and high-performance solutions that meet real-world business
+                        requirements. My approach combines technical excellence with practical problem-solving to
+                        deliver software that stands the test of time.
+                    </p>
+                </div>
+            </div>
+
+            <!-- What I Do -->
+            <div class="fade-in fade-in-delay-2 mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">What I Do</h2>
+
+                <div class="space-y-6">
+                    <div class="highlight-box p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Enterprise Backend
+                            Development</h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            I architect and build scalable backend systems using Spring Boot, Hibernate JPA, and
+                            microservices patterns. From database design to API implementation, I ensure every
+                            component follows Clean Architecture and SOLID principles for long-term maintainability.
+                        </p>
+                    </div>
+
+                    <div class="highlight-box p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">API Security & Performance
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Security is at the core of my development process. I implement robust authentication
+                            systems, secure data handling, and performance optimization techniques to build
+                            applications that are both secure and fast.
+                        </p>
+                    </div>
+
+                    <div class="highlight-box p-6 rounded-xl">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Modern Web & Mobile Apps
+                        </h3>
+                        <p class="text-gray-600 dark:text-gray-400">
+                            Beyond backend development, I create responsive web applications with Vue.js and React,
+                            and native Android apps using Java, Kotlin, and Jetpack Compose. This full-stack
+                            capability allows me to deliver complete solutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Values -->
+            <div class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">Core Values</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600">
+                        <div
+                            class="w-12 h-12 mb-4 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Quality First</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Clean code, comprehensive testing, and thorough documentation are non-negotiable aspects of
+                            my work.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600">
+                        <div
+                            class="w-12 h-12 mb-4 rounded-xl bg-gradient-to-br from-accent to-teal-600 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Continuous Learning</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Technology evolves rapidly. I stay current with industry trends and continuously expand my
+                            skill set.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600">
+                        <div
+                            class="w-12 h-12 mb-4 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Collaboration</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Great software is built by teams. I value clear communication and collaborative
+                            problem-solving.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600">
+                        <div
+                            class="w-12 h-12 mb-4 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Reliability</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">
+                            Deadlines matter. I deliver on commitments and maintain transparent communication throughout
+                            projects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience with Tools -->
+            <div class="mb-16">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-8">Technical Environment</h2>
+
+                <div class="p-8 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3
+                                class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
+                                Development</h3>
+                            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-accent mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    IntelliJ IDEA & VS Code
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-accent mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Git & GitHub workflows
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-accent mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Maven & Gradle builds
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3
+                                class="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
+                                Infrastructure</h3>
+                            <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-accent mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Linux server administration
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-accent mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Docker containerization
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-5 h-5 text-accent mr-3" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    MySQL database
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Let's Work Together</h2>
+                <p class="text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
+                    Looking for a dedicated Spring Boot Developer or Laravel Developer for your next project?
+                    I'd love to discuss how I can contribute to your team.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="projects.html"
+                        class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-xl transform hover:-translate-y-0.5 transition-all">
+                        View My Projects
+                    </a>
+                    <a href="contact.html"
+                        class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-dark-700 text-gray-900 dark:text-white font-semibold rounded-xl border border-gray-200 dark:border-dark-600 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-2">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">D</span>
+                    </div>
+                    <span class="font-medium">Dan Mahara</span>
+                </div>
+
+                <nav class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="index.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="about.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+                    <a href="skills.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
+                    <a href="projects.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="contact.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/danmahara" target="_blank"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/dan-mahara-1a2846280/" target="_blank"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+
+                    <a href="https://wa.me/9779866520039" target="_blank"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-white/10 text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                    &copy; <span id="year"></span> Dan Mahara. All rights reserved. Built with passion in Nepal.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

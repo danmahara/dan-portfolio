@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dan Mahara's technical skills - Spring Boot, Laravel, Hibernate JPA, Java, Kotlin, Android Development, React, Vue.js, Docker, and more.">
+    <meta name="keywords"
+        content="Spring Boot Developer, Laravel Developer, Hibernate JPA Developer, REST API Developer, Android Developer Java Kotlin, Full Stack Developer Nepal">
+    <meta name="author" content="Dan Mahara">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="Skills | Dan Mahara - Full Stack Developer">
+    <meta property="og:description"
+        content="Comprehensive technical skills in Spring Boot, Laravel, Java, Kotlin, and modern web technologies.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://danmahara.com.np/skills">
+
+    <link rel="canonical" href="https://danmahara.com/skills">
+
+    <title>Skills | Dan Mahara - Spring Boot & Laravel Developer</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0ea5e9">
+
+    <!-- iOS support -->
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Outfit', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                            400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e',
+                        },
+                        accent: { DEFAULT: '#10b981', light: '#34d399', dark: '#059669' },
+                        dark: { 900: '#0a0f1a', 800: '#111827', 700: '#1f2937', 600: '#374151' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 400px;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .skill-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.1);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .fade-in-delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .fade-in-delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .fade-in-delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .fade-in-delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+
+        /* skills card */
+
+        .skill-card {
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .dark .skill-card {
+            background: rgba(31, 41, 55, 0.8);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover::after {
+            left: 100%;
+        }
+
+        .skill-icon {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            transform: scale(1.1) rotateY(10deg);
+            filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.5));
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .skill-card:hover {
+            animation: float 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 dark:bg-dark-900 text-gray-900 dark:text-gray-100 font-sans antialiased">
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-dark-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center space-x-2 group">
+                    <div
+                        class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">D</span>
+                    </div>
+                    <span class="font-semibold text-lg hidden sm:block">Dan Mahara</span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="about.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+                    <a href="skills.html" class="text-primary-600 dark:text-primary-400 font-medium">Skills</a>
+                    <a href="projects.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="contact.html"
+                        class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle"
+                        class="p-2 rounded-lg bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors"
+                        aria-label="Toggle theme">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+
+                    <button id="mobile-menu-btn"
+                        class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 transition-colors"
+                        aria-label="Toggle menu">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="mobile-menu md:hidden">
+                <div class="py-4 space-y-3">
+                    <a href="index.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Home</a>
+                    <a href="about.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">About</a>
+                    <a href="skills.html"
+                        class="block px-4 py-2 rounded-lg bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 font-medium">Skills</a>
+                    <a href="projects.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Projects</a>
+                    <a href="contact.html"
+                        class="block px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-700 text-gray-600 dark:text-gray-300">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 lg:pt-40 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span
+                    class="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 rounded-full border border-primary-200 dark:border-primary-800">
+                    Technical Skills
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                    Technologies &<br>
+                    <span class="text-primary-600 dark:text-primary-400">Expertise</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+                    A comprehensive toolkit for building enterprise-grade backend systems and modern applications
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Sections -->
+    <section class="pb-20 lg:pb-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Backend Technologies -->
+            <div class="mb-20 fade-in fade-in-delay-1">
+                <div class="flex items-center gap-4 mb-8">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shadow-lg shadow-green-500/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Backend Development</h2>
+                        <p class="text-gray-600 dark:text-gray-400">Enterprise-grade server-side technologies</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Spring -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-green-300 dark:hover:border-green-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd"
+                                clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+                                <path
+                                    d="M465.42 30.092c-7.322 17.802-16.791 33.584-27.27 47.725C391.94 30.723 327.295.8 255.96.8 115.815.8 1.3 114.684 1.3 255.334c0 73.482 31.438 139.64 81.31 186.355l9.469 8.46c44.063 37.245 101.384 59.845 163.755 59.845 133.833 0 244.055-104.414 253.524-236.226 7.576-64.013-11.868-145.953-43.937-243.676zM119.478 443.836c-7.323 9.47-20.96 10.48-30.428 3.156-9.47-7.323-10.48-20.958-3.157-30.428 7.323-9.469 20.959-10.48 30.428-3.156 8.964 7.323 10.48 20.959 3.157 30.428zm344.429-76.133c-62.498 83.456-196.835 55.174-282.437 59.34 0 0-15.277 1.01-30.428 3.157 0 0 5.808-2.651 13.13-5.303 60.351-20.958 88.76-25.251 125.5-44.063 68.81-35.226 137.494-112.37 151.256-192.164-26.262 76.638-106.056 142.797-178.528 169.564-49.871 18.433-139.64 36.235-139.64 36.235l-3.661-2.146c-60.856-29.923-63.002-162.24 48.356-204.789 48.862-18.938 95.072-8.46 148.1-20.959 56.184-13.13 121.333-55.174 147.468-110.222 29.165 88.759 64.896 226.253.884 311.35z"
+                                    fill="#6cb52d" fill-rule="nonzero" />
+                                <path
+                                    d="M119.477 443.836c-7.323 9.47-20.96 10.48-30.428 3.156-9.47-7.323-10.48-20.958-3.157-30.428 7.323-9.469 20.959-10.48 30.428-3.156 8.964 7.323 10.48 20.959 3.157 30.428zM463.906 367.703c-62.498 83.456-196.835 55.174-282.437 59.34 0 0-15.277 1.01-30.428 3.157 0 0 5.808-2.651 13.13-5.303 60.351-20.958 88.76-25.251 125.5-44.063 68.81-35.226 137.494-112.37 151.256-192.164-26.262 76.638-106.056 142.797-178.528 169.564-49.871 18.433-139.64 36.235-139.64 36.235l-3.661-2.146c-60.856-29.923-63.002-162.24 48.356-204.789 48.862-18.938 95.072-8.46 148.1-20.959 56.184-13.13 121.333-55.174 147.468-110.222 29.165 88.759 64.896 226.253.884 311.35z"
+                                    fill="#fff" fill-rule="nonzero" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Spring</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Framework</p>
+                    </div>
+
+                    <!-- Spring Boot -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-green-300 dark:hover:border-green-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+
+                            <svg height="50" viewBox="0 0 514.3 457.8" width="50" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="m503.5 201.4-100.5-173.9c-8.7-15.1-30.1-27.5-47.6-27.5h-200.8c-17.4 0-38.9 12.4-47.6 27.5l-100.4 173.9c-8.7 15.1-8.7 39.8 0 54.9l100.4 174c8.7 15.1 30.1 27.5 47.6 27.5h200.9c17.4 0 38.8-12.4 47.6-27.5l100.4-174c8.7-15.1 8.7-39.8 0-54.9zm-270.2-105.2c0-11.4 9.3-20.7 20.7-20.7s20.7 9.3 20.7 20.7v123.7c0 11.4-9.3 20.7-20.7 20.7s-20.7-9.3-20.7-20.7zm20.7 264.1c-77.4 0-140.4-63-140.4-140.4.1-44.4 21.1-86.1 56.7-112.7 8.2-6.1 19.7-4.4 25.8 3.8s4.4 19.7-3.8 25.8c-45.9 34.1-55.5 99-21.4 144.9s99 55.5 144.9 21.4c26.3-19.5 41.8-50.4 41.8-83.2-.1-32.9-15.7-63.8-42.2-83.4-8.2-6-9.9-17.6-3.9-25.8s17.6-9.9 25.8-3.9c35.9 26.5 57 68.5 57.1 113.1 0 77.5-63 140.4-140.4 140.4z"
+                                    fill="#6db33f" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Spring Boot</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Microservices</p>
+                    </div>
+
+                    <!-- Hibernate -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-amber-300 dark:hover:border-amber-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto flex items-center justify-center">
+                            <svg width="250" height="150" viewBox="0 0 256 267" xmlns="http://www.w3.org/2000/svg"
+                                preserveAspectRatio="xMidYMid">
+                                <path
+                                    d="M153.671 178.933l-.932 2.757 49.137 83.342 2.781 1.968L256 178.22l-51.342-89.137-50.986 89.85zM50.273.304L0 89.084l52.234 89.849 49.738-89.85-.134-3.63L52.565 2.11 50.273.304z"
+                                    fill="#59666C" />
+                                <path
+                                    d="M50.273.304l51.7 88.78h102.684L152.601.304H50.273zM52.234 178.933L102.864 267h101.793l-50.986-88.067H52.234z"
+                                    fill="#BCAE79" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Hibernate</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">ORM</p>
+                    </div>
+
+                    <!-- JPA -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-orange-300 dark:hover:border-orange-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto flex items-center justify-center">
+
+                            <svg width="70" height="70" viewBox="0 0 256 467">
+                                <path
+                                    d="M82.554 267.473s-13.198 7.675 9.393 10.272c27.369 3.122 41.356 2.675 71.517-3.034 0 0 7.93 4.972 19.003 9.279-67.611 28.977-153.019-1.679-99.913-16.517M74.292 229.659s-14.803 10.958 7.805 13.296c29.236 3.016 52.324 3.263 92.276-4.43 0 0 5.526 5.602 14.215 8.666-81.747 23.904-172.798 1.885-114.296-17.532"
+                                    fill="#5382A1" />
+                                <path
+                                    d="M143.942 165.515c16.66 19.18-4.377 36.44-4.377 36.44s42.301-21.837 22.874-49.183c-18.144-25.5-32.059-38.172 43.268-81.858 0 0-118.238 29.53-61.765 94.6"
+                                    fill="#E76F00" />
+                                <path
+                                    d="M233.364 295.442s9.767 8.047-10.757 14.273c-39.026 11.823-162.432 15.393-196.714.471-12.323-5.36 10.787-12.8 18.056-14.362 7.581-1.644 11.914-1.337 11.914-1.337-13.705-9.655-88.583 18.957-38.034 27.15 137.853 22.356 251.292-10.066 215.535-26.195M88.9 190.48s-62.771 14.91-22.228 20.323c17.118 2.292 51.243 1.774 83.03-.89 25.978-2.19 52.063-6.85 52.063-6.85s-9.16 3.923-15.787 8.448c-63.744 16.765-186.886 8.966-151.435-8.183 29.981-14.492 54.358-12.848 54.358-12.848M201.506 253.422c64.8-33.672 34.839-66.03 13.927-61.67-5.126 1.066-7.411 1.99-7.411 1.99s1.903-2.98 5.537-4.27c41.37-14.545 73.187 42.897-13.355 65.647 0 .001 1.003-.895 1.302-1.697"
+                                    fill="#5382A1" />
+                                <path
+                                    d="M162.439.371s35.887 35.9-34.037 91.101c-56.071 44.282-12.786 69.53-.023 98.377-32.73-29.53-56.75-55.526-40.635-79.72C111.395 74.612 176.918 57.393 162.439.37"
+                                    fill="#E76F00" />
+                                <path
+                                    d="M95.268 344.665c62.199 3.982 157.712-2.209 159.974-31.64 0 0-4.348 11.158-51.404 20.018-53.088 9.99-118.564 8.824-157.399 2.421.001 0 7.95 6.58 48.83 9.201"
+                                    fill="#5382A1" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">JPA</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Persistence</p>
+                    </div>
+
+                    <!-- Laravel -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-red-300 dark:hover:border-red-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg height="70" width="70" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.55-.4.694l-19.223 11.066c-.044.025-.092.041-.14.058-.018.006-.035.017-.054.022a.805.805 0 0 1 -.41 0c-.022-.006-.042-.018-.063-.026-.044-.016-.09-.03-.132-.054l-19.219-11.066a.801.801 0 0 1 -.402-.694v-32.916c0-.072.01-.142.028-.21.006-.023.02-.044.028-.067.015-.042.029-.085.051-.124.015-.026.037-.047.055-.071.023-.032.044-.065.071-.093.023-.023.053-.04.079-.06.029-.024.055-.05.088-.069h.001l9.61-5.533a.802.802 0 0 1 .8 0l9.61 5.533h.002c.032.02.059.045.088.068.026.02.055.038.078.06.028.029.048.062.072.094.017.024.04.045.054.071.023.04.036.082.052.124.008.023.022.044.028.068a.809.809 0 0 1 .028.209v20.559l8.008-4.611v-10.51c0-.07.01-.141.028-.208.007-.024.02-.045.028-.068.016-.042.03-.085.052-.124.015-.026.037-.047.054-.071.024-.032.044-.065.072-.093.023-.023.052-.04.078-.06.03-.024.056-.05.088-.069h.001l9.611-5.533a.801.801 0 0 1 .8 0l9.61 5.533c.034.02.06.045.09.068.025.02.054.038.077.06.028.029.048.062.072.094.018.024.04.045.054.071.023.039.036.082.052.124.009.023.022.044.028.068zm-1.574 10.718v-9.124l-3.363 1.936-4.646 2.675v9.124l8.01-4.611zm-9.61 16.505v-9.13l-4.57 2.61-13.05 7.448v9.216zm-36.84-31.068v31.068l17.618 10.143v-9.214l-9.204-5.209-.003-.002-.004-.002c-.031-.018-.057-.044-.086-.066-.025-.02-.054-.036-.076-.058l-.002-.003c-.026-.025-.044-.056-.066-.084-.02-.027-.044-.05-.06-.078l-.001-.003c-.018-.03-.029-.066-.042-.1-.013-.03-.03-.058-.038-.09v-.001c-.01-.038-.012-.078-.016-.117-.004-.03-.012-.06-.012-.09v-21.483l-4.645-2.676-3.363-1.934zm8.81-5.994-8.007 4.609 8.005 4.609 8.006-4.61-8.006-4.608zm4.164 28.764 4.645-2.674v-20.096l-3.363 1.936-4.646 2.675v20.096zm24.667-23.325-8.006 4.609 8.006 4.609 8.005-4.61zm-.801 10.605-4.646-2.675-3.363-1.936v9.124l4.645 2.674 3.364 1.937zm-18.422 20.561 11.743-6.704 5.87-3.35-8-4.606-9.211 5.303-8.395 4.833z"
+                                    fill="#ff2d20" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Laravel</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">PHP Framework</p>
+                    </div>
+
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-red-300 dark:hover:border-red-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg height="100" id="svg3430" version="1.1" viewBox="0 0 2000 1000" width="150">
+
+                                <g id="g3438" transform="matrix(1.25,0,0,-1.25,-4.4,394.29875)">
+
+                                    <g id="g3464">
+                                        <g clip-path="url(#clipPath3468)" id="g3466">
+                                            <g id="g3472" transform="translate(288,27.3594)">
+                                                <path
+                                                    d="M 0,0 C 146.729,0 265.68,60.281 265.68,134.641 265.68,209 146.729,269.282 0,269.282 -146.729,269.282 -265.68,209 -265.68,134.641 -265.68,60.281 -146.729,0 0,0"
+                                                    id="path3474"
+                                                    style="fill:#777bb3;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                        </g>
+                                    </g>
+                                    <g id="g3476">
+                                        <g clip-path="url(#clipPath3480)" id="g3478">
+                                            <g id="g3484" transform="translate(161.7344,145.3066)">
+                                                <path
+                                                    d="m 0,0 c 12.065,0 21.072,2.225 26.771,6.611 5.638,4.341 9.532,11.862 11.573,22.353 1.903,9.806 1.178,16.653 -2.154,20.348 C 32.783,53.086 25.417,55 14.297,55 L -4.984,55 -15.673,0 0,0 Z m -63.063,-67.75 c -0.895,0 -1.745,0.4 -2.314,1.092 -0.57,0.691 -0.801,1.601 -0.63,2.48 L -37.679,81.573 C -37.405,82.982 -36.17,84 -34.734,84 L 26.32,84 C 45.508,84 59.79,78.79 68.767,68.513 77.792,58.182 80.579,43.741 77.05,25.592 75.614,18.198 73.144,11.331 69.709,5.183 66.27,-0.972 61.725,-6.667 56.198,-11.747 49.582,-17.939 42.094,-22.429 33.962,-25.071 25.959,-27.678 15.681,-29 3.414,-29 l -24.722,0 -7.06,-36.322 c -0.274,-1.41 -1.508,-2.428 -2.944,-2.428 l -31.751,0 z"
+                                                    id="path3486"
+                                                    style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                            <g id="g3488" transform="translate(159.2236,197.3071)">
+                                                <path
+                                                    d="m 0,0 16.808,0 c 13.421,0 18.083,-2.945 19.667,-4.7 2.628,-2.914 3.124,-9.058 1.435,-17.767 C 36.012,-32.217 32.494,-39.13 27.452,-43.012 22.29,-46.986 13.898,-49 2.511,-49 L -9.523,-49 0,0 Z m 28.831,35 -61.055,0 c -2.872,0 -5.341,-2.036 -5.889,-4.855 l -28.328,-145.751 c -0.342,-1.759 0.12,-3.578 1.259,-4.961 1.14,-1.383 2.838,-2.183 4.63,-2.183 l 31.75,0 c 2.873,0 5.342,2.036 5.89,4.855 l 6.588,33.895 22.249,0 c 12.582,0 23.174,1.372 31.479,4.077 8.541,2.775 16.399,7.48 23.354,13.984 5.752,5.292 10.49,11.232 14.08,17.657 3.591,6.427 6.171,13.594 7.668,21.302 3.715,19.104 0.697,34.402 -8.969,45.466 C 63.965,29.444 48.923,35 28.831,35 m -45.633,-90 19.313,0 c 12.801,0 22.336,2.411 28.601,7.234 6.266,4.824 10.492,12.875 12.688,24.157 2.101,10.832 1.144,18.476 -2.871,22.929 C 36.909,3.773 28.87,6 16.808,6 L -4.946,6 -16.802,-55 M 28.831,29 C 47.198,29 60.597,24.18 69.019,14.539 77.44,4.898 79.976,-8.559 76.616,-25.836 75.233,-32.953 72.894,-39.46 69.601,-45.355 66.304,-51.254 61.999,-56.648 56.679,-61.539 50.339,-67.472 43.296,-71.7 35.546,-74.218 27.796,-76.743 17.925,-78 5.925,-78 l -27.196,0 -7.531,-38.75 -31.75,0 28.328,145.75 61.055,0"
+                                                    id="path3490"
+                                                    style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                            <g id="g3492" transform="translate(311.583,116.3066)">
+                                                <path
+                                                    d="m 0,0 c -0.896,0 -1.745,0.4 -2.314,1.092 -0.571,0.691 -0.802,1.6 -0.631,2.48 L 9.586,68.061 C 10.778,74.194 10.484,78.596 8.759,80.456 7.703,81.593 4.531,83.5 -4.848,83.5 L -27.55,83.5 -43.305,2.428 C -43.579,1.018 -44.814,0 -46.25,0 l -31.5,0 c -0.896,0 -1.745,0.4 -2.315,1.092 -0.57,0.691 -0.801,1.601 -0.63,2.48 l 28.328,145.751 c 0.274,1.409 1.509,2.427 2.945,2.427 l 31.5,0 c 0.896,0 1.745,-0.4 2.315,-1.091 0.57,-0.692 0.801,-1.601 0.63,-2.481 L -21.813,113 2.609,113 c 18.605,0 31.221,-3.28 38.569,-10.028 7.49,-6.884 9.827,-17.891 6.947,-32.719 L 34.945,2.428 C 34.671,1.018 33.437,0 32,0 L 0,0 Z"
+                                                    id="path3494"
+                                                    style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                            <g id="g3496" transform="translate(293.6611,271.0571)">
+                                                <path
+                                                    d="m 0,0 -31.5,0 c -2.873,0 -5.342,-2.036 -5.89,-4.855 l -28.328,-145.751 c -0.342,-1.759 0.12,-3.578 1.26,-4.961 1.14,-1.383 2.838,-2.183 4.63,-2.183 l 31.5,0 c 2.872,0 5.342,2.036 5.89,4.855 l 15.283,78.645 20.229,0 c 9.363,0 11.328,-2 11.407,-2.086 0.568,-0.611 1.315,-3.441 0.082,-9.781 l -12.531,-64.489 c -0.342,-1.759 0.12,-3.578 1.26,-4.961 1.14,-1.383 2.838,-2.183 4.63,-2.183 l 32,0 c 2.872,0 5.342,2.036 5.89,4.855 l 13.179,67.825 c 3.093,15.921 0.447,27.864 -7.861,35.5 -7.928,7.281 -21.208,10.82 -40.599,10.82 l -20.784,0 6.143,31.605 C 6.231,-5.386 5.77,-3.566 4.63,-2.184 3.49,-0.801 1.792,0 0,0 m 0,-6 -7.531,-38.75 28.062,0 c 17.657,0 29.836,-3.082 36.539,-9.238 6.703,-6.16 8.711,-16.141 6.032,-29.938 l -13.18,-67.824 -32,0 12.531,64.488 c 1.426,7.336 0.902,12.34 -1.574,15.008 -2.477,2.668 -7.746,4.004 -15.805,4.004 l -25.176,0 -16.226,-83.5 -31.5,0 L -31.5,-6 0,-6"
+                                                    id="path3498"
+                                                    style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                            <g id="g3500" transform="translate(409.5498,145.3066)">
+                                                <path
+                                                    d="m 0,0 c 12.065,0 21.072,2.225 26.771,6.611 5.638,4.34 9.532,11.861 11.574,22.353 1.903,9.806 1.178,16.653 -2.155,20.348 C 32.783,53.086 25.417,55 14.297,55 L -4.984,55 -15.673,0 0,0 Z m -63.062,-67.75 c -0.895,0 -1.745,0.4 -2.314,1.092 -0.57,0.691 -0.802,1.601 -0.631,2.48 L -37.679,81.573 C -37.404,82.982 -36.17,84 -34.733,84 L 26.32,84 C 45.509,84 59.79,78.79 68.768,68.513 77.793,58.183 80.579,43.742 77.051,25.592 75.613,18.198 73.144,11.331 69.709,5.183 66.27,-0.972 61.725,-6.667 56.198,-11.747 49.582,-17.939 42.094,-22.429 33.962,-25.071 25.959,-27.678 15.681,-29 3.414,-29 l -24.723,0 -7.057,-36.322 c -0.275,-1.41 -1.509,-2.428 -2.946,-2.428 l -31.75,0 z"
+                                                    id="path3502"
+                                                    style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                            <g id="g3504" transform="translate(407.0391,197.3071)">
+                                                <path
+                                                    d="M 0,0 16.808,0 C 30.229,0 34.891,-2.945 36.475,-4.7 39.104,-7.614 39.6,-13.758 37.91,-22.466 36.012,-32.217 32.493,-39.13 27.452,-43.012 22.29,-46.986 13.898,-49 2.511,-49 L -9.522,-49 0,0 Z m 28.831,35 -61.054,0 c -2.872,0 -5.341,-2.036 -5.889,-4.855 L -66.44,-115.606 c -0.342,-1.759 0.12,-3.578 1.259,-4.961 1.14,-1.383 2.838,-2.183 4.63,-2.183 l 31.75,0 c 2.872,0 5.342,2.036 5.89,4.855 l 6.587,33.895 22.249,0 c 12.582,0 23.174,1.372 31.479,4.077 8.541,2.775 16.401,7.481 23.356,13.986 5.752,5.291 10.488,11.23 14.078,17.655 3.591,6.427 6.171,13.594 7.668,21.302 3.715,19.105 0.697,34.403 -8.969,45.467 C 63.965,29.444 48.924,35 28.831,35 m -45.632,-90 19.312,0 c 12.801,0 22.336,2.411 28.601,7.234 6.267,4.824 10.492,12.875 12.688,24.157 2.102,10.832 1.145,18.476 -2.871,22.929 C 36.909,3.773 28.87,6 16.808,6 L -4.946,6 -16.801,-55 M 28.831,29 C 47.198,29 60.597,24.18 69.019,14.539 77.441,4.898 79.976,-8.559 76.616,-25.836 75.233,-32.953 72.894,-39.46 69.601,-45.355 66.304,-51.254 61.999,-56.648 56.679,-61.539 50.339,-67.472 43.296,-71.7 35.546,-74.218 27.796,-76.743 17.925,-78 5.925,-78 l -27.196,0 -7.53,-38.75 -31.75,0 28.328,145.75 61.054,0"
+                                                    id="path3506"
+                                                    style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none" />
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">PHP</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">PHP Framework</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frontend Technologies -->
+            <div class="mb-20 fade-in fade-in-delay-2">
+                <div class="flex items-center gap-4 mb-8">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Frontend Development</h2>
+                        <p class="text-gray-600 dark:text-gray-400">Modern UI frameworks and templating</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Thymeleaf -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-green-300 dark:hover:border-green-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+                                <path
+                                    d="M9.211 0H118.79a9.084 9.084 0 019.103 9.104v109.792A9.084 9.084 0 01118.79 128H9.21a9.084 9.084 0 01-9.103-9.104V9.104A9.084 9.084 0 019.21 0z"
+                                    fill="#005f0f" />
+                                <path
+                                    d="M109.017 17.453C93.28 36.737 74.06 52.889 53.564 66.89c-6.663 4.77-14.018 9.015-19.141 15.546-1.957 3.437-2.429 8.278.916 11.067 5.571 5.25 14.248 6.392 21.227 3.453 9.77-3.721 16.519-12.193 22.191-20.59 12.658-18.236 20.335-39.211 30.26-58.914z"
+                                    fill="#fff" />
+                                <path
+                                    d="M99.991 24.121C80.397 39.646 64.725 48.036 44.686 55.254c-6.048 2.588-12.53 5.872-15.339 12.222-2.892 6.007-1.944 14.385 1.374 19.948-.248-2.342 1.003-6.125 2.864-7.901 6.176-6.878 14.22-11.384 21.296-16.607l.017-.014.017-.012C71.29 51.644 86.643 38.793 99.99 24.121z"
+                                    fill="#aea99f" />
+                            </svg>
+
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Thymeleaf</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Templating</p>
+                    </div>
+
+                    <!-- Vue.js -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-emerald-300 dark:hover:border-emerald-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg width="50px" height="50px" viewBox="0 0 100 86.328" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                preserveAspectRatio="xMidYMid">
+                                <g>
+                                    <path d="M80 0H100L50 86.25 0 0h38.25L50 20 61.5 0z" fill="#41B883" />
+                                    <path d="m0 0 50 86.25L100 0h-20L50 51.75 19.75 0z" fill="#41B883" />
+                                    <path d="M19.75 0 50 52 80 0h-18.5L50 20 38.25 0z" fill="#35495E" />
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Vue.js</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Framework</p>
+                    </div>
+
+                    <!-- React -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-cyan-300 dark:hover:border-cyan-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+                            <svg width="60px" height="60px" viewBox="0 0 256 230" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                preserveAspectRatio="xMidYMid">
+                                <path
+                                    d="M0.754124112,114.750341 C0.754124112,133.964682 19.5166032,151.90205 49.0972,162.012525 C43.1902309,191.75023 48.0385672,215.718618 64.2325395,225.058104 C80.878267,234.657205 105.676296,228.01262 129.212992,207.438816 C152.155865,227.182074 175.343729,234.952033 191.522612,225.586005 C208.152063,215.959037 213.210383,190.365003 207.140052,159.699094 C237.94981,149.512664 255.183937,134.217604 255.183937,114.750341 C255.183937,95.9814665 236.386646,79.743862 207.205024,69.6979922 C213.73997,37.7647117 208.20272,14.3779364 191.338416,4.65275505 C175.079459,-4.72292197 151.622419,3.44893641 128.342126,23.7092591 C104.122937,2.20452764 80.8973474,-4.36113675 64.049392,5.39238954 C47.8062377,14.7947358 43.1711096,39.1986962 49.0971999,69.4869405 C20.5154295,79.4522024 0.754124112,96.0565259 0.754124112,114.750341 Z"
+                                    fill="#FFFFFF"></path>
+                                <path
+                                    d="M201.024553,79.6741178 C198.680534,78.8673056 196.251651,78.1039308 193.750774,77.3819828 C194.161823,75.7044085 194.539085,74.048553 194.87452,72.4208515 C200.380632,45.6934862 196.780544,24.1617345 184.487315,17.0725656 C172.699651,10.2749914 153.421826,17.3625515 133.952151,34.3064132 C132.079912,35.9357235 130.202444,37.6607573 128.325782,39.4686441 C127.075343,38.2725027 125.826916,37.1165813 124.581707,36.0109348 C104.176918,17.8934548 83.7242671,10.2585012 71.4431045,17.3681823 C59.6667022,24.1854643 56.1792302,44.4273621 61.135535,69.7570841 C61.6141524,72.2036638 62.1736119,74.7021273 62.8062718,77.2424195 C59.9116418,78.0641131 57.1171595,78.9401037 54.443337,79.872 C30.5209112,88.2124116 15.2429599,101.283896 15.2429599,114.842444 C15.2429599,128.845826 31.6438523,142.891438 56.5609175,151.408012 C58.527271,152.080088 60.5676292,152.715563 62.6703284,153.318862 C61.9877958,156.066288 61.3941493,158.758611 60.895824,161.384572 C56.1699796,186.27469 59.8605624,206.038372 71.6055931,212.812619 C83.7371375,219.808478 104.097282,212.617552 123.922903,195.287579 C125.489873,193.917687 127.062473,192.464943 128.637888,190.942216 C130.679856,192.908569 132.718604,194.769546 134.746495,196.515092 C153.949914,213.040264 172.916437,219.713157 184.650608,212.920007 C196.770086,205.904037 200.708827,184.673131 195.595261,158.842269 C195.204725,156.86948 194.75024,154.854058 194.239849,152.802841 C195.669668,152.380128 197.073345,151.943742 198.44203,151.490061 C224.345691,142.907526 241.199459,129.032848 241.199459,114.842444 C241.199459,101.234828 225.428813,88.0752616 201.024553,79.6741178 L201.024553,79.6741178 L201.024553,79.6741178 Z"
+                                    fill="#53C1DE"></path>
+                                <path
+                                    d="M195.406228,142.327554 C194.170671,142.73659 192.902938,143.131953 191.611073,143.515249 C188.751435,134.46214 184.891928,124.835494 180.168899,114.889502 C184.675947,105.180405 188.386237,95.6768327 191.165838,86.6824446 C193.477279,87.3513024 195.720748,88.0567605 197.882571,88.8012318 C218.792119,95.9993967 231.546671,106.641998 231.546671,114.842444 C231.546671,123.577414 217.772142,134.916625 195.406228,142.327554 L195.406228,142.327554 L195.406228,142.327554 Z M186.125876,160.71692 C188.387041,172.138985 188.710007,182.46586 187.212216,190.538809 C185.866457,197.79288 183.160056,202.629329 179.813756,204.566322 C172.692813,208.688063 157.464736,203.330363 141.041722,189.197876 C139.159026,187.577816 137.262655,185.847956 135.360251,184.017143 C141.72707,177.053863 148.090269,168.958794 154.300632,159.968427 C165.223968,158.999127 175.544007,157.41446 184.902787,155.251029 C185.363708,157.110397 185.773147,158.93397 186.125876,160.71692 L186.125876,160.71692 L186.125876,160.71692 Z M92.2766379,203.854027 C85.3193904,206.311064 79.7782875,206.381449 76.4287698,204.450086 C69.301392,200.339205 66.3383881,184.470825 70.3800911,163.184817 C70.8430228,160.747085 71.3940362,158.242992 72.0291092,155.683394 C81.2853291,157.730187 91.5297533,159.203041 102.479233,160.090696 C108.731425,168.888007 115.278429,176.974228 121.87611,184.054548 C120.434627,185.446158 118.998774,186.771004 117.570966,188.019431 C108.804223,195.682539 100.018979,201.119472 92.2766379,203.854027 L92.2766379,203.854027 L92.2766379,203.854027 Z M59.6827903,142.274061 C48.6649364,138.508267 39.5659765,133.613901 33.3290683,128.273094 C27.7248202,123.473647 24.8953464,118.708789 24.8953464,114.842444 C24.8953464,106.614649 37.1620299,96.1200565 57.6207133,88.9870479 C60.1030888,88.1215145 62.7016999,87.3058539 65.3984478,86.5396638 C68.2259104,95.7371626 71.9349945,105.353351 76.4110731,115.077329 C71.8770778,124.945696 68.1153056,134.715124 65.2600911,144.020411 C63.3375774,143.467789 61.4749914,142.886209 59.6827903,142.274061 L59.6827903,142.274061 L59.6827903,142.274061 Z M70.6085405,67.9033464 C66.3621178,46.2014643 69.182341,29.8303347 76.2791516,25.7222687 C83.8384918,21.3459356 100.554306,27.585659 118.172255,43.2292097 C119.298413,44.2290778 120.428996,45.2756009 121.562797,46.3583221 C114.997694,53.4076732 108.510618,61.4331626 102.31393,70.1785891 C91.6870133,71.1635758 81.5145828,72.7458288 72.1618351,74.8646158 C71.5738193,72.4992804 71.0529709,70.1753716 70.6085405,67.9033464 L70.6085405,67.9033464 L70.6085405,67.9033464 Z M168.075965,91.970564 C165.840139,88.1086441 163.544785,84.3380235 161.204789,80.6703661 C168.414216,81.5817502 175.321589,82.7915664 181.808264,84.2720629 C179.860813,90.5133951 177.43354,97.0390825 174.576314,103.728867 C172.526706,99.8375868 170.35885,95.9141304 168.075965,91.970564 L168.075965,91.970564 L168.075965,91.970564 Z M128.328999,53.2568484 C132.781348,58.0804274 137.240132,63.465879 141.625716,69.3090337 C137.206347,69.1002922 132.732279,68.9916983 128.22121,68.9916983 C123.752773,68.9916983 119.311686,69.097879 114.919667,69.3030007 C119.309675,63.5141429 123.80707,58.1359308 128.328999,53.2568484 L128.328999,53.2568484 L128.328999,53.2568484 Z M88.3274407,92.0373291 C86.0940267,95.9101084 83.9663912,99.8122483 81.9489584,103.721628 C79.1379858,97.0551705 76.7332349,90.4997203 74.7688924,84.1699041 C81.2157486,82.7272144 88.0905452,81.5475633 95.254121,80.6534737 C92.8811438,84.3549159 90.5668876,88.1532883 88.3274407,92.0365247 L88.3274407,92.0373291 L88.3274407,92.0373291 Z M95.4604493,149.719981 C88.0591736,148.894265 81.0810118,147.775347 74.6357643,146.372474 C76.6314784,139.92964 79.0893197,133.234225 81.9598177,126.424182 C83.9824792,130.330746 86.1185609,134.234495 88.3656497,138.115721 L88.3660518,138.115721 C90.6549694,142.069744 93.0263378,145.942925 95.4604493,149.719981 L95.4604493,149.719981 L95.4604493,149.719981 Z M128.59606,177.108562 C124.02104,172.172367 119.457684,166.712107 115.000911,160.838787 C119.327371,161.008515 123.738293,161.095391 128.22121,161.095391 C132.826797,161.095391 137.379695,160.991623 141.861003,160.792132 C137.460939,166.771231 133.018244,172.239937 128.59606,177.108562 L128.59606,177.108562 L128.59606,177.108562 Z M174.668418,126.077084 C177.688534,132.960729 180.234457,139.621153 182.255912,145.954187 C175.704484,147.44876 168.631001,148.652544 161.178244,149.547036 C163.523872,145.829907 165.839334,141.994532 168.114576,138.049357 C170.416365,134.05793 172.601917,130.060469 174.668418,126.077084 L174.668418,126.077084 L174.668418,126.077084 Z M159.75325,133.226985 C156.221134,139.351277 152.594903,145.197649 148.913571,150.71623 C142.208502,151.195651 135.28142,151.442602 128.22121,151.442602 C121.189556,151.442602 114.34975,151.224207 107.763331,150.796669 C103.933587,145.205694 100.228525,139.342027 96.7189317,133.279673 L96.7197361,133.279673 C93.2193935,127.23381 89.9977754,121.136867 87.0786112,115.074112 C89.9969709,108.997279 93.2101429,102.893499 96.6903755,96.8584949 L96.6895711,96.8597015 C100.179054,90.8086096 103.851538,84.9734988 107.645888,79.4175145 C114.365838,78.9095366 121.256723,78.6444871 128.220808,78.6444871 L128.22121,78.6444871 C135.216666,78.6444871 142.116399,78.9115475 148.834337,79.4239498 C152.570771,84.9393119 156.218319,90.7555192 159.721477,96.8074156 C163.264453,102.927284 166.519051,108.990441 169.462347,114.936962 C166.5279,120.98564 163.280541,127.109933 159.75325,133.226985 L159.75325,133.226985 L159.75325,133.226985 Z M179.665747,25.4350982 C187.232327,29.7985609 190.174818,47.3963991 185.42082,70.472597 C185.117561,71.9450495 184.776095,73.4448515 184.405266,74.9647635 C175.030799,72.8017345 164.851129,71.192132 154.193245,70.1922639 C147.98449,61.3507117 141.550504,53.3127541 135.092386,46.3538978 C136.828682,44.6835633 138.562564,43.0908531 140.289206,41.5878335 C156.970834,27.0704415 172.562099,21.338696 179.665747,25.4350982 L179.665747,25.4350982 L179.665747,25.4350982 Z"
+                                    fill="#FFFFFF"></path>
+                                <path
+                                    d="M128.22121,94.6653008 C139.36455,94.6653008 148.398353,103.698702 148.398353,114.842444 C148.398353,125.985784 139.36455,135.019589 128.22121,135.019589 C117.07787,135.019589 108.044066,125.985784 108.044066,114.842444 C108.044066,103.698702 117.07787,94.6653008 128.22121,94.6653008"
+                                    fill="#53C1DE"></path>
+                            </svg>
+
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">React</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Library</p>
+                    </div>
+
+                    <!-- HTML5 -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-orange-300 dark:hover:border-orange-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#E34F26">
+                                <path
+                                    d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">HTML5</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Markup</p>
+                    </div>
+
+                    <!-- Tailwind CSS -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-cyan-300 dark:hover:border-cyan-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#06B6D4">
+                                <path
+                                    d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Tailwind</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">CSS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Development -->
+            <div class="mb-20 fade-in fade-in-delay-3">
+                <div class="flex items-center gap-4 mb-8">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Mobile Development</h2>
+                        <p class="text-gray-600 dark:text-gray-400">Native and cross-platform mobile solutions</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Android -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-green-300 dark:hover:border-green-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg width="60px" height="60px" viewBox="0 0 256 301" fill="#22c55e" version="1.1"
+                                preserveAspectRatio="xMidYMid">
+                                <g>
+
+                                    <path
+                                        d="M24.0260725,100.361664 C14.1317,100.361664 6.25861893,108.234747 6.25861893,118.129121 L6.25861893,192.137501 C6.25861893,202.031875 14.1317,209.904958 24.0260725,209.904958 C33.9204441,209.904958 41.7935257,202.031875 41.7935257,192.137501 L41.7935257,118.129121 C41.7935257,108.234747 33.9204441,100.361664 24.0260725,100.361664 L24.0260725,100.361664 Z M231.249551,100.361664 C221.355176,100.361664 213.482094,108.234747 213.482094,118.129121 L213.482094,192.137501 C213.482094,202.031875 221.355176,209.904958 231.249551,209.904958 C241.143925,209.904958 249.016999,202.031875 249.016999,192.137501 L249.016999,118.129121 C249.016999,108.234747 241.143925,100.361664 231.249551,100.361664 L231.249551,100.361664 Z">
+                                    </path>
+                                    <path
+                                        d="M98.0338856,184.818075 C88.1395114,184.818075 80.2664341,192.691157 80.2664341,202.585531 L80.2664341,276.593963 C80.2664341,286.488363 88.1395114,294.361308 98.0338856,294.361308 C107.92826,294.361308 115.801342,286.488363 115.801342,276.593963 L115.801342,202.585531 C115.801342,192.691157 107.92826,184.818075 98.0338856,184.818075 L98.0338856,184.818075 Z M157.240595,184.818075 C147.346221,184.818075 139.473138,192.691157 139.473138,202.585531 L139.473138,276.593963 C139.473138,286.488363 147.346221,294.361308 157.240595,294.361308 C167.134969,294.361308 175.008043,286.488363 175.008043,276.593963 L175.008043,202.585531 C175.008043,192.691157 167.134969,184.818075 157.240595,184.818075 L157.240595,184.818075 Z">
+                                    </path>
+                                    <path
+                                        d="M78.4434341,7.11654228 C78.0234231,7.12083758 77.6320498,7.22919946 77.2462398,7.44304537 C75.9792855,8.14533584 75.5626532,9.60121987 76.2667168,10.8713836 L88.782836,33.4820338 C64.7023936,46.0117562 48.4373365,69.8232526 48.4047377,97.1510121 L206.869751,97.1510121 C206.837193,69.8232526 190.572096,46.0117562 166.491645,33.4820338 L179.007777,10.8713836 C179.711837,9.60121987 179.295201,8.14533584 178.02825,7.44304537 C177.642438,7.22919946 177.251067,7.1205455 176.831055,7.11654228 C175.931919,7.10786577 175.079646,7.55712 174.599912,8.42257181 L161.920533,31.2781058 C151.548297,26.6773219 139.914231,24.0949434 127.637245,24.0949434 C115.360249,24.0949434 103.726174,26.6773219 93.3539479,31.2781058 L80.6745686,8.42257181 C80.1948375,7.55712 79.3425576,7.10791732 78.4434341,7.11654228 L78.4434341,7.11654228 Z M48.4047377,103.40907 L48.4047377,218.258109 C48.4047377,228.870039 56.9479173,237.413214 67.5598484,237.413214 L187.714637,237.413214 C198.326576,237.413214 206.869751,228.870039 206.869751,218.258109 L206.869751,103.40907 L48.4047377,103.40907 L48.4047377,103.40907 Z">
+                                    </path>
+
+                                </g>
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Android</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Java</p>
+                    </div>
+
+                    <!-- Kotlin -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-purple-300 dark:hover:border-purple-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#7F52FF">
+                                <path d="M24 24H0V0h24L12 12Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Kotlin</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Language</p>
+                    </div>
+
+                    <!-- Jetpack Compose -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto flex items-center justify-center">
+                            <svg width="100px" height="100px" viewBox="0 0 186 201" version="1.1"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                preserveAspectRatio="xMidYMid">
+                                <path
+                                    d="M0 0 C0.96421875 0.53238281 1.9284375 1.06476562 2.921875 1.61328125 C3.76987671 2.07033447 3.76987671 2.07033447 4.63500977 2.53662109 C6.66236248 3.64100527 8.66623487 4.78245433 10.671875 5.92578125 C12.40448659 6.89405511 14.13759321 7.86144352 15.87109375 8.828125 C19.77239172 11.01290584 23.66110477 13.21838677 27.54296875 15.4375 C31.68546559 17.80397538 35.84427402 20.13713939 40.01953125 22.4453125 C41.5655603 23.30455322 41.5655603 23.30455322 43.14282227 24.18115234 C45.10741622 25.27215358 47.07518094 26.35747207 49.04663086 27.43603516 C54.4800826 30.46768364 59.18507877 33.59306456 63.671875 37.92578125 C63.671875 38.58578125 63.671875 39.24578125 63.671875 39.92578125 C62.86689575 40.37679199 62.86689575 40.37679199 62.0456543 40.83691406 C59.48062454 42.27805829 56.91943654 43.72582898 54.359375 45.17578125 C53.41908447 45.70776123 52.47879395 46.23974121 51.51000977 46.7878418 C44.06395036 51.03979418 36.82231173 55.55626787 29.71557617 60.35449219 C28.97799072 60.83821289 28.24040527 61.32193359 27.48046875 61.8203125 C26.51838501 62.46770386 26.51838501 62.46770386 25.53686523 63.12817383 C23.08893615 64.17508891 22.13754881 63.87698497 19.671875 62.92578125 C18.02083282 62.0887766 16.39610378 61.19889692 14.79296875 60.2734375 C13.41141602 59.47969727 13.41141602 59.47969727 12.00195312 58.66992188 C11.04740234 58.11498047 10.09285156 57.56003906 9.109375 56.98828125 C8.15095703 56.43720703 7.19253906 55.88613281 6.20507812 55.31835938 C2.63444393 53.25905177 -0.89758594 51.21280729 -4.328125 48.92578125 C-11.34249112 47.81352882 -15.76829776 51.06503426 -21.453125 54.67578125 C-22.33355469 55.21460938 -23.21398437 55.7534375 -24.12109375 56.30859375 C-26.55281379 57.81237235 -28.96223535 59.32030214 -31.328125 60.92578125 C-32.68248657 61.77342041 -32.68248657 61.77342041 -34.06420898 62.63818359 C-37.11394133 65.71981759 -37.13535455 68.41504405 -37.16796875 72.54296875 C-37.18461075 73.27774445 -37.20125275 74.01252014 -37.21839905 74.76956177 C-37.24365904 76.32098805 -37.25544329 77.87268471 -37.25463867 79.42431641 C-37.26557549 81.79007188 -37.35627937 84.14412644 -37.45117188 86.5078125 C-37.78312941 94.40275889 -37.78312941 94.40275889 -34.33227539 101.16381836 C-31.7246233 102.73895573 -29.17215845 103.84311667 -26.328125 104.92578125 C-24.85608507 105.73903154 -23.3976224 106.57757134 -21.95703125 107.4453125 C-20.60238594 108.21109388 -19.24692935 108.97544211 -17.890625 109.73828125 C-17.19775391 110.13208984 -16.50488281 110.52589844 -15.79101562 110.93164062 C-12.99653722 112.50572846 -10.37862005 113.90894957 -7.328125 114.92578125 C-7.328125 131.09578125 -7.328125 147.26578125 -7.328125 163.92578125 C-16.32585743 162.8010647 -16.32585743 162.8010647 -20.33203125 160.44140625 C-21.22583496 159.92489502 -22.11963867 159.40838379 -23.04052734 158.8762207 C-23.98105957 158.31507568 -24.9215918 157.75393066 -25.890625 157.17578125 C-27.93595236 155.98655674 -29.98153262 154.79776709 -32.02734375 153.609375 C-33.06938965 152.99819824 -34.11143555 152.38702148 -35.18505859 151.75732422 C-39.19825767 149.4187333 -43.24449565 147.14212103 -47.2956543 144.87011719 C-51.08800508 142.74163683 -54.86883788 140.59315286 -58.64941406 138.44384766 C-60.40910976 137.44660123 -62.17141233 136.45393815 -63.93652344 135.46630859 C-66.32357529 134.13061882 -68.7016262 132.7801328 -71.078125 131.42578125 C-71.77534668 131.04075439 -72.47256836 130.65572754 -73.19091797 130.2590332 C-77.20128194 127.94808754 -79.3762993 126.11517478 -81.328125 121.92578125 C-81.61724018 119.27085341 -81.74895832 116.85291671 -81.73217773 114.20141602 C-81.73904099 113.43979156 -81.74590424 112.67816711 -81.75297546 111.89346313 C-81.77122478 109.38451308 -81.76740873 106.87618947 -81.76171875 104.3671875 C-81.76628154 102.61750587 -81.7715874 100.86782604 -81.77760315 99.1181488 C-81.78653063 95.45393587 -81.78411539 91.78994094 -81.77416992 88.12573242 C-81.76268199 83.43702803 -81.78289058 78.74907697 -81.81208706 74.06047153 C-81.83046006 70.44784285 -81.8301544 66.83539433 -81.82444954 63.22273064 C-81.82429645 61.49441407 -81.83033044 59.7660852 -81.84274101 58.03781319 C-81.85767007 55.6179127 -81.84696112 53.19939901 -81.82983398 50.77954102 C-81.84433594 49.71561882 -81.84433594 49.71561882 -81.85913086 48.63020325 C-81.78504296 43.61468398 -80.43764844 40.80768384 -77.328125 36.92578125 C-73.9941376 33.91475683 -70.39321198 31.66551444 -66.515625 29.4140625 C-65.67842422 28.92512009 -65.67842422 28.92512009 -64.8243103 28.42630005 C-62.99480659 27.35915504 -61.16189931 26.29806917 -59.328125 25.23828125 C-56.71537135 23.72659341 -54.10336391 22.21362946 -51.4921875 20.69921875 C-50.82240875 20.31122604 -50.15263 19.92323334 -49.46255493 19.52348328 C-45.38138942 17.14995932 -41.33817497 14.72367164 -37.32122803 12.24305725 C-34.74265454 10.65151465 -32.15362152 9.07742378 -29.56396484 7.5039978 C-28.3366804 6.75165811 -27.11449855 5.99092169 -25.89794922 5.22134399 C-17.07688258 -0.35158557 -10.24437585 -3.30657671 0 0 Z "
+                                    fill="#3DDB84" transform="translate(115.328125,35.07421875)" />
+                                <path
+                                    d="M0 0 C3.36110658 3.50948851 3.44487448 6.7650619 3.43579102 11.39550781 C3.44586685 12.13426651 3.45594269 12.87302521 3.46632385 13.63417053 C3.49479466 16.07397652 3.50068047 18.51316327 3.50390625 20.953125 C3.51355036 22.65460461 3.52364307 24.35608174 3.53416443 26.05755615 C3.55212525 29.62518068 3.55768576 33.19258736 3.5559082 36.76025391 C3.55560389 41.31792889 3.59650319 45.87419582 3.64822483 50.43153763 C3.6816935 53.94733 3.68766252 57.46278629 3.68607903 60.97872162 C3.68960528 62.65797515 3.70279711 64.33723866 3.72607613 66.01633453 C3.92733563 82.03689647 3.92733563 82.03689647 -1.35520935 87.61245728 C-3.6152209 89.51899935 -5.79490759 91.11474332 -8.39453125 92.53515625 C-9.42054443 93.10951416 -10.44655762 93.68387207 -11.50366211 94.27563477 C-12.59557861 94.86530029 -13.68749512 95.45496582 -14.8125 96.0625 C-16.54985145 97.03089411 -18.28717423 97.9993453 -20.02253723 98.97129822 C-21.21526795 99.63885774 -22.40911725 100.30442243 -23.60404968 100.96803284 C-31.00497544 105.08692913 -38.2246674 109.50229202 -45.4621582 113.90063477 C-48.29891314 115.61649652 -51.1456508 117.31358719 -54 119 C-54.97469238 119.58249512 -55.94938477 120.16499023 -56.95361328 120.76513672 C-57.90864746 121.31572754 -58.86368164 121.86631836 -59.84765625 122.43359375 C-60.69465088 122.92786865 -61.54164551 123.42214355 -62.41430664 123.93139648 C-65 125 -65 125 -71 125 C-71 108.83 -71 92.66 -71 76 C-72.65 75.67 -74.3 75.34 -76 75 C-77.84969797 74.10901296 -79.6652008 73.14503637 -81.44921875 72.12890625 C-82.46177734 71.55462891 -83.47433594 70.98035156 -84.51757812 70.38867188 C-85.56365234 69.78603516 -86.60972656 69.18339844 -87.6875 68.5625 C-88.74517578 67.96373047 -89.80285156 67.36496094 -90.89257812 66.74804688 C-98.71612258 62.28387742 -98.71612258 62.28387742 -101 60 C-101.24863477 57.47805231 -101.37632733 55.06957316 -101.40625 52.54296875 C-101.41765015 51.80299149 -101.42905029 51.06301422 -101.4407959 50.3006134 C-101.45969984 48.73293784 -101.47276551 47.16518272 -101.48046875 45.59741211 C-101.4998493 43.2060944 -101.56185173 40.81824172 -101.625 38.42773438 C-101.63806433 36.90366623 -101.64856362 35.37957351 -101.65625 33.85546875 C-101.6809436 33.14384079 -101.70563721 32.43221283 -101.7310791 31.69902039 C-101.69439526 27.58048946 -101.17741666 26.18064987 -98.25366211 23.20361328 C-97.17995361 22.4764209 -96.10624512 21.74922852 -95 21 C-94.20601807 20.44916748 -93.41203613 19.89833496 -92.59399414 19.33081055 C-90.0931613 17.76663309 -87.58261606 16.22043091 -85.0625 14.6875 C-83.76022461 13.86282227 -83.76022461 13.86282227 -82.43164062 13.02148438 C-81.57892578 12.50263672 -80.72621094 11.98378906 -79.84765625 11.44921875 C-79.08461182 10.97830811 -78.32156738 10.50739746 -77.53540039 10.0222168 C-74.14006601 8.65329383 -71.63633824 8.65028494 -68 9 C-65.06567383 10.26928711 -65.06567383 10.26928711 -62.20703125 12.02734375 C-61.16482422 12.65447266 -60.12261719 13.28160156 -59.04882812 13.92773438 C-57.98083984 14.59095703 -56.91285156 15.25417969 -55.8125 15.9375 C-53.67575387 17.24250973 -51.536531 18.54347518 -49.39453125 19.83984375 C-48.45456299 20.42113037 -47.51459473 21.00241699 -46.54614258 21.60131836 C-44.26100068 22.85662356 -42.58069588 23.71782669 -40 24 C-37.60247156 22.74283445 -35.48062385 21.44814815 -33.25 19.9375 C-31.84100859 19.0183427 -30.42936478 18.10324329 -29.015625 17.19140625 C-28.23251953 16.68625488 -27.44941406 16.18110352 -26.64257812 15.66064453 C-21.50715159 12.43344836 -16.24711459 9.41588847 -11 6.375 C-9.91879883 5.747146 -8.83759766 5.11929199 -7.72363281 4.47241211 C-5.15032553 2.97945521 -2.57583507 1.48859005 0 0 Z "
+                                    fill="#4184F3" transform="translate(179,74)" />
+                                <path
+                                    d="M0 0 C3.83667597 0.46616154 6.65940231 1.71654196 9.9921875 3.625 C10.93819824 4.16020264 11.88420898 4.69540527 12.85888672 5.24682617 C14.90087974 6.43377387 16.936223 7.63222331 18.96533203 8.84106445 C24.13473107 11.90334049 28.91384987 14.66644928 34.76171875 16.16870117 C38.16450657 17.80916254 40.75650059 19.95054649 43 23 C43.60192962 25.9234944 43.82907264 28.00053036 43.77734375 30.90625 C43.79464035 31.64833206 43.81193695 32.39041412 43.82975769 33.15498352 C43.90365849 37.06621366 43.78390916 40.9356204 43.53271484 44.83862305 C42.81954822 52.54689555 42.81954822 52.54689555 45.93920898 59.21606445 C48.56474177 60.79843592 51.13837636 61.90965206 54 63 C55.47214883 63.81305313 56.93066794 64.65151565 58.37109375 65.51953125 C59.72573906 66.28531263 61.08119565 67.04966086 62.4375 67.8125 C63.13037109 68.20630859 63.82324219 68.60011719 64.53710938 69.00585938 C67.33158778 70.57994721 69.94950495 71.98316832 73 73 C73 89.17 73 105.34 73 122 C64.00226757 120.87528345 64.00226757 120.87528345 59.99609375 118.515625 C59.10229004 117.99911377 58.20848633 117.48260254 57.28759766 116.95043945 C55.87679932 116.10872192 55.87679932 116.10872192 54.4375 115.25 C52.39217264 114.06077549 50.34659238 112.87198584 48.30078125 111.68359375 C47.25873535 111.07241699 46.21668945 110.46124023 45.14306641 109.83154297 C41.12986733 107.49295205 37.08362935 105.21633978 33.0324707 102.94433594 C29.24011992 100.81585558 25.45928712 98.66737161 21.67871094 96.51806641 C19.91901524 95.52081998 18.15671267 94.5281569 16.39160156 93.54052734 C14.00454971 92.20483757 11.6264988 90.85435155 9.25 89.5 C8.20416748 88.92245972 8.20416748 88.92245972 7.13720703 88.33325195 C3.12710607 86.02245785 0.9457245 84.19299543 -1 80 C-1.2743535 77.31711351 -1.39075336 74.87383542 -1.35644531 72.19628906 C-1.35848969 71.42663315 -1.36053406 70.65697723 -1.36264038 69.86399841 C-1.36563826 67.33096224 -1.3472066 64.79858331 -1.328125 62.265625 C-1.32506647 60.50396892 -1.32319106 58.74231043 -1.32244873 56.98065186 C-1.31785248 53.29543757 -1.30344852 49.61044264 -1.28125 45.92529297 C-1.25288504 41.19150805 -1.2420295 36.45789519 -1.2375679 31.72403336 C-1.23342156 28.09019233 -1.22361205 24.45638636 -1.21169281 20.82256317 C-1.20598061 19.0761722 -1.20122506 17.32977783 -1.19742584 15.58338165 C-1.19058694 13.15090429 -1.17696819 10.71856611 -1.16113281 8.28613281 C-1.16001495 7.55887497 -1.15889709 6.83161713 -1.15774536 6.08232117 C-1.11469286 1.11469286 -1.11469286 1.11469286 0 0 Z "
+                                    fill="#082F41" transform="translate(35,77)" />
+                                <path
+                                    d="M0 0 C0.9497168 0.5674292 1.89943359 1.1348584 2.87792969 1.71948242 C3.92464844 2.33758789 4.97136719 2.95569336 6.04980469 3.5925293 C7.12230469 4.24672852 8.19480469 4.90092773 9.29980469 5.57495117 C10.38777344 6.21754883 11.47574219 6.86014648 12.59667969 7.5222168 C22.406433 13.38014498 22.406433 13.38014498 24.04980469 15.76245117 C24.40881257 18.27700614 24.58876906 20.54170398 24.62402344 23.06323242 C24.63875198 23.77722702 24.65348053 24.49122162 24.6686554 25.22685242 C24.69259034 26.73722654 24.70802264 28.24775591 24.71557617 29.75830078 C24.73715171 32.05864087 24.81728524 34.35225596 24.89941406 36.65112305 C25.09946847 47.23229297 25.09946847 47.23229297 22.55859375 50.9362793 C20.47228883 52.54305795 18.42708513 53.63468802 16.04980469 54.76245117 C14.46776472 55.74947392 12.89234698 56.74717925 11.32324219 57.75463867 C9.69359562 58.72093552 8.06074761 59.68185277 6.42480469 60.63745117 C5.60496094 61.1350293 4.78511719 61.63260742 3.94042969 62.14526367 C3.13863281 62.61448242 2.33683594 63.08370117 1.51074219 63.56713867 C0.79708496 63.98979004 0.08342773 64.41244141 -0.65185547 64.84790039 C-4.77415723 66.48823844 -7.84040032 66.23489624 -11.89453125 64.5090332 C-13.39935059 63.64834229 -13.39935059 63.64834229 -14.93457031 62.77026367 C-16.03414062 62.14764648 -17.13371094 61.5250293 -18.26660156 60.88354492 C-19.3996875 60.22483398 -20.53277344 59.56612305 -21.70019531 58.88745117 C-22.85972586 58.22879635 -24.0198772 57.57123314 -25.18066406 56.91479492 C-33.61745579 52.0951907 -33.61745579 52.0951907 -35.95019531 49.76245117 C-36.19883008 47.24050349 -36.32652264 44.83202433 -36.35644531 42.30541992 C-36.36784546 41.56544266 -36.37924561 40.82546539 -36.39099121 40.06306458 C-36.40989515 38.49538901 -36.42296082 36.9276339 -36.43066406 35.35986328 C-36.45004461 32.96854557 -36.51204704 30.5806929 -36.57519531 28.19018555 C-36.58825964 26.6661174 -36.59875893 25.14202468 -36.60644531 23.61791992 C-36.63113892 22.90629196 -36.65583252 22.194664 -36.68127441 21.46147156 C-36.64459057 17.34294063 -36.12761197 15.94310105 -33.20385742 12.96606445 C-32.13014893 12.23887207 -31.05644043 11.51167969 -29.95019531 10.76245117 C-29.15621338 10.21161865 -28.36223145 9.66078613 -27.54418945 9.09326172 C-25.04335661 7.52908426 -22.53281137 5.98288208 -20.01269531 4.44995117 C-19.14451172 3.90016602 -18.27632812 3.35038086 -17.38183594 2.78393555 C-16.52912109 2.26508789 -15.67640625 1.74624023 -14.79785156 1.21166992 C-14.03480713 0.74075928 -13.2717627 0.26984863 -12.4855957 -0.21533203 C-8.05172384 -2.00297011 -4.38483788 -1.83935313 0 0 Z "
+                                    fill="#D5EFFE" transform="translate(113.9501953125,84.237548828125)" />
+                                <path
+                                    d="M0 0 C0.92484342 2.77453027 1.14053554 4.50660311 1.17700195 7.3762207 C1.19625481 8.69823235 1.19625481 8.69823235 1.21589661 10.04695129 C1.22328354 10.99696518 1.23067047 11.94697906 1.23828125 12.92578125 C1.246353 13.90612839 1.25442474 14.88647552 1.26274109 15.89653015 C1.2765728 17.9719364 1.28729904 20.04736531 1.29516602 22.12280273 C1.31237768 25.28999108 1.35627223 28.45613515 1.40039062 31.62304688 C1.410518 33.64061733 1.41903396 35.65819666 1.42578125 37.67578125 C1.44328934 38.61972244 1.46079742 39.56366364 1.47883606 40.53620911 C1.46027597 46.18751625 0.90736427 49.60040272 -3 54 C-5.14379883 55.63989258 -5.14379883 55.63989258 -7.45703125 56.89453125 C-8.31570801 57.37108154 -9.17438477 57.84763184 -10.05908203 58.33862305 C-10.96770996 58.82500244 -11.87633789 59.31138184 -12.8125 59.8125 C-14.70263778 60.85529519 -16.59195527 61.89957855 -18.48046875 62.9453125 C-19.41294434 63.45739258 -20.34541992 63.96947266 -21.30615234 64.49707031 C-25.76624754 66.98541054 -30.11884221 69.64542781 -34.46801758 72.3215332 C-36.97348868 73.84890762 -39.20218665 75.06739555 -42 76 C-42.33 86.56 -42.66 97.12 -43 108 C-43.33 108 -43.66 108 -44 108 C-44 91.83 -44 75.66 -44 59 C-40.04 57.02 -36.08 55.04 -32 53 C-29.06292253 51.26546646 -26.17893505 49.5263981 -23.3125 47.6875 C-22.2615918 47.02524414 -22.2615918 47.02524414 -21.18945312 46.34960938 C-17.92469477 44.39710073 -17.92469477 44.39710073 -15 42 C-15.07246846 39.57249714 -15.20338639 37.16844771 -15.359375 34.74609375 C-15.46049448 32.44354127 -15.54981103 30.14070218 -15.63867188 27.83764648 C-15.71236377 26.2489075 -15.80777304 24.66101426 -15.92578125 23.07495117 C-16.85063467 10.21975754 -16.85063467 10.21975754 -13.7175293 6.46173096 C-9.97202984 3.32284642 -4.98427341 0 0 0 Z "
+                                    fill="#386FB1" transform="translate(152,91)" />
+                                <path
+                                    d="M0 0 C3.62007875 1.62606816 7.0503005 3.54217539 10.5 5.5 C11.46526611 6.03810303 12.43053223 6.57620605 13.42504883 7.13061523 C19.21623431 10.37627756 24.97660816 13.67741492 30.6875 17.0625 C31.29207031 17.41957031 31.89664063 17.77664062 32.51953125 18.14453125 C35.33838178 19.8489525 37.81336001 21.51974757 40 24 C37.92562542 25.36992656 35.84238538 26.72059546 33.75 28.0625 C33.16347656 28.45244141 32.57695312 28.84238281 31.97265625 29.24414062 C27.52994609 32.0645128 27.52994609 32.0645128 25.1027832 31.76904297 C22.60358877 30.85502202 20.42656429 29.67856062 18.12109375 28.34765625 C16.73954102 27.55391602 16.73954102 27.55391602 15.33007812 26.74414062 C14.37552734 26.18919922 13.42097656 25.63425781 12.4375 25.0625 C11.47908203 24.51142578 10.52066406 23.96035156 9.53320312 23.39257812 C5.96256893 21.33327052 2.43053906 19.28702604 -1 17 C-8.01436612 15.88774757 -12.44017276 19.13925301 -18.125 22.75 C-19.00542969 23.28882812 -19.88585937 23.82765625 -20.79296875 24.3828125 C-24.34878653 26.5817345 -27.70796306 28.75993245 -30.94140625 31.41796875 C-31.96041016 32.20107422 -31.96041016 32.20107422 -33 33 C-38.26777234 32.18056875 -42.62436635 28.90968532 -47 26 C-46.63320747 23.4884947 -46.32155234 22.28781071 -44.40161133 20.56933594 C-43.6980249 20.12879883 -42.99443848 19.68826172 -42.26953125 19.234375 C-41.45564941 18.72197266 -40.64176758 18.20957031 -39.80322266 17.68164062 C-35.03929489 14.82378185 -30.25428213 12.00760635 -25.43237305 9.24853516 C-23.6710935 8.24061108 -21.91251211 7.22810209 -20.15429688 6.21484375 C-6.09497625 -1.86299274 -6.09497625 -1.86299274 0 0 Z "
+                                    fill="#37BE6E" transform="translate(112,67)" />
+                                <path
+                                    d="M0 0 C2.5 0.6875 2.5 0.6875 6 2 C6.68594238 2.2067334 7.37188477 2.4134668 8.07861328 2.62646484 C10.77395051 3.7686412 12.16920985 4.68491746 14 7 C15.05852605 13.39444339 14.57843967 19.84370057 14.2578125 26.2956543 C13.48991605 35.36383548 13.48991605 35.36383548 16.9699707 43.23364258 C19.58620449 44.81051963 22.14753287 45.91619488 25 47 C26.47215779 47.81303691 27.93065176 48.65154251 29.37109375 49.51953125 C30.72573906 50.28531263 32.08119565 51.04966086 33.4375 51.8125 C34.13037109 52.20630859 34.82324219 52.60011719 35.53710938 53.00585938 C38.33158778 54.57994721 40.94950495 55.98316832 44 57 C44 62.61 44 68.22 44 74 C39.43353756 73.08670751 36.9282528 72.0629821 32.95703125 69.83203125 C32.38852951 69.51473557 31.82002777 69.19743988 31.23429871 68.87052917 C29.42339969 67.8575111 27.61804579 66.83502232 25.8125 65.8125 C24.61947103 65.14459178 23.42611416 64.47726889 22.23242188 63.81054688 C1.70495596 52.31444447 1.70495596 52.31444447 -1 49 C-1.36749268 46.82369995 -1.36749268 46.82369995 -1.35644531 44.26904297 C-1.36094696 42.83273026 -1.36094696 42.83273026 -1.36553955 41.36740112 C-1.35319275 40.33608063 -1.34084595 39.30476013 -1.328125 38.2421875 C-1.32625183 37.18339386 -1.32437866 36.12460022 -1.32244873 35.03372192 C-1.31572522 32.7960495 -1.30180485 30.55838889 -1.28125 28.32080078 C-1.250061 24.88172583 -1.24027668 21.44310868 -1.234375 18.00390625 C-1.22520673 15.8333277 -1.21483152 13.66275384 -1.203125 11.4921875 C-1.19887512 10.45681854 -1.19462524 9.42144958 -1.19024658 8.35470581 C-1.18063904 7.40346832 -1.17103149 6.45223083 -1.16113281 5.47216797 C-1.15430481 4.63072235 -1.14747681 3.78927673 -1.14044189 2.92233276 C-1 1 -1 1 0 0 Z "
+                                    fill="#051619" transform="translate(64,93)" />
+                            </svg>
+
+
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Compose</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">UI Toolkit</p>
+                    </div>
+
+                    <!-- Java (Mobile) -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-red-300 dark:hover:border-red-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg width="90" height="90" viewBox="0 0 556 667">
+                                <path
+                                    d="M82.554 267.473s-13.198 7.675 9.393 10.272c27.369 3.122 41.356 2.675 71.517-3.034 0 0 7.93 4.972 19.003 9.279-67.611 28.977-153.019-1.679-99.913-16.517M74.292 229.659s-14.803 10.958 7.805 13.296c29.236 3.016 52.324 3.263 92.276-4.43 0 0 5.526 5.602 14.215 8.666-81.747 23.904-172.798 1.885-114.296-17.532"
+                                    fill="#5382A1" />
+                                <path
+                                    d="M143.942 165.515c16.66 19.18-4.377 36.44-4.377 36.44s42.301-21.837 22.874-49.183c-18.144-25.5-32.059-38.172 43.268-81.858 0 0-118.238 29.53-61.765 94.6"
+                                    fill="#E76F00" />
+                                <path
+                                    d="M233.364 295.442s9.767 8.047-10.757 14.273c-39.026 11.823-162.432 15.393-196.714.471-12.323-5.36 10.787-12.8 18.056-14.362 7.581-1.644 11.914-1.337 11.914-1.337-13.705-9.655-88.583 18.957-38.034 27.15 137.853 22.356 251.292-10.066 215.535-26.195M88.9 190.48s-62.771 14.91-22.228 20.323c17.118 2.292 51.243 1.774 83.03-.89 25.978-2.19 52.063-6.85 52.063-6.85s-9.16 3.923-15.787 8.448c-63.744 16.765-186.886 8.966-151.435-8.183 29.981-14.492 54.358-12.848 54.358-12.848M201.506 253.422c64.8-33.672 34.839-66.03 13.927-61.67-5.126 1.066-7.411 1.99-7.411 1.99s1.903-2.98 5.537-4.27c41.37-14.545 73.187 42.897-13.355 65.647 0 .001 1.003-.895 1.302-1.697"
+                                    fill="#5382A1" />
+                                <path
+                                    d="M162.439.371s35.887 35.9-34.037 91.101c-56.071 44.282-12.786 69.53-.023 98.377-32.73-29.53-56.75-55.526-40.635-79.72C111.395 74.612 176.918 57.393 162.439.37"
+                                    fill="#E76F00" />
+                                <path
+                                    d="M95.268 344.665c62.199 3.982 157.712-2.209 159.974-31.64 0 0-4.348 11.158-51.404 20.018-53.088 9.99-118.564 8.824-157.399 2.421.001 0 7.95 6.58 48.83 9.201"
+                                    fill="#5382A1" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Java</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Android</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevOps & Tools -->
+            <div class="fade-in fade-in-delay-4">
+                <div class="flex items-center gap-4 mb-8">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">DevOps & Tools</h2>
+                        <p class="text-gray-600 dark:text-gray-400">Infrastructure and development tools</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Docker -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#2496ED">
+                                <path
+                                    d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.186m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.185-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.185.185v1.888c0 .102.084.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Docker</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Containers</p>
+                    </div>
+
+                    <!-- Linux -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-yellow-300 dark:hover:border-yellow-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#FCC624">
+                                <path
+                                    d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.065.066.18.133.3.266h.005c.26.199.6.467 1.223.467.623 0 1.093-.4 1.34-.533.39-.2.59-.133.59.067 0 .067-.051.132-.19.198l-.252.134z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Linux</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Server</p>
+                    </div>
+
+                    <!-- Git -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-orange-300 dark:hover:border-orange-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#F05032">
+                                <path
+                                    d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">Git</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Version Control</p>
+                    </div>
+
+                    <!-- MySQL -->
+                    <div
+                        class="skill-card p-6 bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-dark-600 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-lg transition-all">
+                        <div class="skill-icon w-12 h-12 mb-4 mx-auto">
+                            <svg viewBox="0 0 24 24" fill="#4479A1">
+                                <path
+                                    d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.063h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-center font-semibold text-gray-900 dark:text-white">MySQL</h3>
+                        <p class="text-center text-xs text-gray-500 dark:text-gray-400 mt-1">Database</p>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-primary-600 via-primary-700 to-indigo-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">
+                Ready to Build Something Amazing?
+            </h2>
+            <p class="text-lg text-primary-100 mb-10 max-w-2xl mx-auto">
+                Let's discuss how my expertise as a Hibernate JPA Developer and REST API Developer can help bring your
+                project to life.
+            </p>
+            <a href="contact.html"
+                class="inline-flex items-center px-8 py-4 bg-white text-primary-700 font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all">
+                Get In Touch
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 glass border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-2">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">D</span>
+                    </div>
+                    <span class="font-medium">Dan Mahara</span>
+                </div>
+
+                <nav class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="index.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Home</a>
+                    <a href="about.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+                    <a href="skills.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
+                    <a href="projects.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="contact.html"
+                        class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/danmahara" target="_blank"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/dan-mahara-1a2846280/" target="_blank"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+
+                    <a href="https://wa.me/9779866520039" target="_blank"
+                        class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-white/10 text-center">
+                <p class="text-sm text-gray-500 dark:text-gray-400">
+                    &copy; <span id="year"></span> Dan Mahara. All rights reserved. Built with passion in Nepal.
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
